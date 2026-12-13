@@ -3,10 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BJ's Wholesale Rewards Program</title>
-  <meta name="description" content="Complete the steps below to earn toward a $500 BJ's Wholesale reward.">
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet">
-
+  <title>$500 BJ's Wholesale Reward — Spot Reserved</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,500;0,600;0,700;0,800;1,800&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; }
 
@@ -14,17 +12,15 @@
       margin: 0;
       padding: 0;
       min-height: 100%;
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       color: #0b2d52;
-      background: linear-gradient(180deg, #fff5f6 0%, #f4f8fc 50%, #eef4fb 100%);
+      background: #f3f6fb;
     }
 
-    /* Sleek Eye-Catching Top Banner (Mobile-Proof Single-Row Layout) */
+    /* Urgent Top Bar with Live Timer */
     .top-bar {
-      position: relative;
-      overflow: hidden;
       width: 100%;
-      background: linear-gradient(90deg, #0b2d52 0%, #07549b 50%, #0b2d52 100%);
+      background: #0b2d52;
       border-bottom: 3px solid #d9272e;
       color: #ffffff;
       padding: 9px 12px;
@@ -34,160 +30,140 @@
       gap: 8px;
       font-size: 12.5px;
       font-weight: 700;
-      letter-spacing: -0.01em;
-      box-shadow: 0 4px 14px rgba(11, 45, 82, 0.18);
     }
 
-    .top-bar::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: -100%;
-      width: 60%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.14), transparent);
-      animation: bannerShimmer 3.8s infinite ease-in-out;
-      pointer-events: none;
-    }
-
-    @keyframes bannerShimmer {
-      0% { left: -100%; }
-      45%, 100% { left: 160%; }
-    }
-
-    .live-pill {
+    .pulse-badge {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      background: linear-gradient(180deg, #ef2b33 0%, #c81b22 100%);
-      color: #ffffff;
+      background: #d9272e;
+      color: #fff;
       font-size: 10px;
       font-weight: 800;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      padding: 4px 9px;
+      padding: 3px 8px;
       border-radius: 999px;
-      line-height: 1;
-      flex-shrink: 0;
-      box-shadow: 0 2px 8px rgba(217, 39, 46, 0.45);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
     }
 
-    .live-dot {
+    .pulse-badge span {
       width: 6px;
       height: 6px;
+      background: #fff;
       border-radius: 50%;
-      background-color: #ffffff;
-      animation: pulseDot 1.4s infinite ease-in-out;
+      animation: blink 1.1s infinite;
     }
 
-    @keyframes pulseDot {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.4); opacity: 0.6; }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
     }
 
-    .banner-copy {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      color: #f8fafc;
-    }
-
-    .banner-copy strong {
+    .timer {
       color: #ffd166;
       font-weight: 800;
+      font-variant-numeric: tabular-nums;
     }
 
-    /* Centered Page Container */
-    .page {
-      width: 100%;
-      max-width: 440px;
+    /* Main Wrapper */
+    .wrap {
+      max-width: 410px;
       margin: 0 auto;
-      padding: 28px 18px 44px;
+      padding: 18px 16px 32px;
       text-align: center;
     }
 
-    /* BJ's Wholesale Brand Mark */
-    .logo-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      margin-bottom: 22px;
-    }
-
-    .logo-row {
+    /* Brand Header */
+    .brand {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      line-height: 1;
+      gap: 7px;
+      margin-bottom: 14px;
     }
 
-    .logo-bjs {
-      background-color: #d9272e;
-      color: #ffffff;
-      font-size: 28px;
+    .brand-box {
+      background: #d9272e;
+      color: #fff;
+      font-size: 22px;
       font-weight: 800;
       font-style: italic;
-      padding: 5px 12px 6px 10px;
-      border-radius: 8px;
-      letter-spacing: -0.03em;
+      padding: 4px 10px;
+      border-radius: 7px;
     }
 
-    .logo-wholesale {
-      font-size: 27px;
+    .brand-text {
+      font-size: 22px;
       font-weight: 800;
       font-style: italic;
       color: #07549b;
-      letter-spacing: -0.02em;
     }
 
-    .logo-sub-row {
+    /* Tangible $500 Reward Card Visual */
+    .reward-card {
+      background: linear-gradient(135deg, #0b2d52 0%, #07549b 62%, #0a6bc4 100%);
+      border-radius: 18px;
+      padding: 18px 20px;
+      color: #ffffff;
+      text-align: left;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 14px 28px rgba(11, 45, 82, 0.22);
+      margin-bottom: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .reward-card::after {
+      content: "";
+      position: absolute;
+      right: -30px;
+      bottom: -40px;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: rgba(217, 39, 46, 0.28);
+    }
+
+    .rc-top {
       display: flex;
+      justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      margin-top: 5px;
-      width: 248px;
-    }
-
-    .logo-lines {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 2.5px;
-    }
-
-    .logo-lines span {
-      display: block;
-      height: 2px;
-      background-color: #07549b;
-      border-radius: 2px;
-    }
-
-    .logo-lines span:nth-child(2) {
-      background-color: #d9272e;
-    }
-
-    .logo-subtext {
       font-size: 11px;
       font-weight: 800;
       letter-spacing: 0.08em;
-      color: #07549b;
       text-transform: uppercase;
+      color: #bfdbfe;
+      margin-bottom: 10px;
     }
 
-    /* Headline Block */
-    .eyebrow {
-      margin: 0 0 4px;
-      font-size: 15px;
-      font-weight: 500;
-      color: #5b6b7f;
+    .rc-status {
+      background: rgba(22, 163, 74, 0.25);
+      border: 1px solid #4ade80;
+      color: #86efac;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10px;
     }
 
-    h1 {
-      margin: 0 0 22px;
-      font-size: 26px;
+    .rc-amount {
+      font-size: 38px;
       font-weight: 800;
-      line-height: 1.2;
-      color: #0b2d52;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      margin-bottom: 4px;
+    }
+
+    .rc-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    /* Headline */
+    h1 {
+      margin: 0 0 6px;
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.18;
       letter-spacing: -0.02em;
     }
 
@@ -195,199 +171,213 @@
       color: #d9272e;
     }
 
-    /* White Steps Card */
-    .card {
-      background: #ffffff;
-      border-radius: 18px;
-      padding: 24px 24px 26px;
-      margin-bottom: 22px;
-      text-align: left;
-      box-shadow: 0 12px 36px rgba(11, 45, 82, 0.07);
-      border: 1px solid rgba(7, 84, 155, 0.08);
+    .sub {
+      margin: 0 0 16px;
+      font-size: 13.5px;
+      color: #475569;
+      font-weight: 600;
     }
 
-    .card h2 {
-      margin: 0 0 18px;
-      font-size: 17.5px;
+    /* Action Box */
+    .box {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 18px;
+      text-align: left;
+      box-shadow: 0 10px 26px rgba(11, 45, 82, 0.07);
+      border: 1px solid rgba(11, 45, 82, 0.08);
+      margin-bottom: 16px;
+    }
+
+    .progress-wrap {
+      margin-bottom: 14px;
+    }
+
+    .progress-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
       font-weight: 800;
+      margin-bottom: 6px;
       color: #0b2d52;
     }
 
-    .steps {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    .steps li {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      font-size: 14.5px;
-      line-height: 1.48;
-      color: #1e293b;
-      font-weight: 500;
-    }
-
-    .steps li + li {
-      margin-top: 14px;
-    }
-
-    .step-num {
-      flex: 0 0 auto;
-      font-weight: 800;
+    .progress-labels span:last-child {
       color: #d9272e;
     }
 
-    /* Primary CTA Button */
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      width: 35%;
+      height: 100%;
+      background: linear-gradient(90deg, #d9272e, #ff4d54);
+      border-radius: 999px;
+    }
+
+    .step {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13.5px;
+      line-height: 1.4;
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    .step + .step {
+      margin-top: 11px;
+    }
+
+    .num {
+      flex: 0 0 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #0b2d52;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    .num.red {
+      background: #d9272e;
+    }
+
+    /* CTA Button */
     .cta {
       display: flex;
       align-items: center;
       justify-content: center;
       width: 100%;
-      height: 56px;
-      margin: 0 0 34px;
-      border-radius: 12px;
-      background: linear-gradient(180deg, #e52d35 0%, #c81b22 100%);
+      height: 58px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #ef2b33 0%, #c4161d 100%);
       color: #ffffff;
-      font-size: 16.5px;
+      font-size: 17px;
       font-weight: 800;
       letter-spacing: 0.03em;
       text-transform: uppercase;
       text-decoration: none;
-      box-shadow: 0 10px 22px rgba(217, 39, 46, 0.30);
-      transition: filter 0.15s ease, transform 0.12s ease;
+      box-shadow: 0 12px 24px rgba(217, 39, 46, 0.36);
+      animation: pulseBtn 2.2s infinite;
     }
 
-    .cta:hover {
-      filter: brightness(1.05);
+    @keyframes pulseBtn {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.018); }
     }
 
     .cta:active {
-      transform: scale(0.99);
+      transform: scale(0.98);
     }
 
-    /* FAQ Section */
-    .faq-title {
-      margin: 0 0 22px;
-      font-size: 15.5px;
-      font-weight: 800;
-      font-style: italic;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
-      color: #0b2d52;
+    .scarcity {
+      margin: 10px 0 22px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #be123c;
     }
 
-    .faq-item {
-      margin-bottom: 22px;
-      padding: 0 8px;
-    }
-
-    .faq-item h3 {
-      margin: 0 0 6px;
-      font-size: 14px;
-      font-weight: 800;
-      color: #0b2d52;
-    }
-
-    .faq-item p {
-      margin: 0;
-      font-size: 13px;
-      line-height: 1.55;
-      color: #5b6b7f;
-    }
-
+    /* Minimal Footer */
     footer {
-      margin-top: 28px;
-      font-size: 11px;
-      line-height: 1.5;
+      font-size: 10.5px;
+      line-height: 1.45;
       color: #8896a6;
-    }
-
-    footer p {
-      margin: 0 0 6px;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 14px;
     }
   </style>
 </head>
 <body>
 
-  <!-- Eye-Catching Single-Row Top Banner -->
   <div class="top-bar">
-    <span class="live-pill"><span class="live-dot"></span> ACTIVE</span>
-    <span class="banner-copy">Don't Miss Out: Earn <strong>$500</strong> Toward BJ's Today</span>
+    <span class="pulse-badge"><span></span> RESERVED</span>
+    <span>Spot expires in <span class="timer" id="timer">04:59</span></span>
   </div>
 
-  <main class="page">
+  <main class="wrap">
 
-    <!-- BJ's Wholesale Logo Mark -->
-    <div class="logo-wrap" aria-label="BJ's Wholesale Rewards">
-      <div class="logo-row">
-        <span class="logo-bjs">BJ's</span>
-        <span class="logo-wholesale">Wholesale</span>
-      </div>
-      <div class="logo-sub-row">
-        <div class="logo-lines">
-          <span></span>
-          <span></span>
-        </div>
-        <span class="logo-subtext">Rewards Program</span>
-      </div>
+    <div class="brand">
+      <span class="brand-box">BJ's</span>
+      <span class="brand-text">Wholesale</span>
     </div>
 
-    <p class="eyebrow">Complete the Steps below to earn toward your</p>
-    <h1><span>$500</span> BJ's Wholesale Reward</h1>
+    <!-- Visual Reward Card -->
+    <div class="reward-card">
+      <div class="rc-top">
+        <span>Member Shopping Reward</span>
+        <span class="rc-status">● Ready to Unlock</span>
+      </div>
+      <div class="rc-amount">$500.00</div>
+      <div class="rc-label">BJ's Wholesale Club Reward</div>
+    </div>
 
-    <!-- White Steps Card -->
-    <section class="card">
-      <h2>Steps to Qualify</h2>
-      <ol class="steps">
-        <li><span class="step-num">1.</span><span>Click on "Start Now"</span></li>
-        <li><span class="step-num">2.</span><span>Complete the short survey and registration</span></li>
-        <li><span class="step-num">3.</span><span>Complete 4-5 sponsored deals</span></li>
-        <li><span class="step-num">4.</span><span>Follow instructions to claim your $500 reward</span></li>
-      </ol>
-    </section>
+    <h1>Unlock Your <span>$500</span> BJ's Gift</h1>
+    <p class="sub">Complete the quick sponsor deals below to release your reward.</p>
+
+    <div class="box">
+      <div class="progress-wrap">
+        <div class="progress-labels">
+          <span>Step 1 of 2: Spot Reserved</span>
+          <span>35% Complete</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill"></div></div>
+      </div>
+
+      <div class="step">
+        <span class="num">1</span>
+        <span>Tap <strong>Unlock $500 Now</strong> &amp; enter your email</span>
+      </div>
+      <div class="step">
+        <span class="num red">2</span>
+        <span><strong>Complete 4–5 sponsor deals</strong> (required to unlock &amp; claim your $500 reward)</span>
+      </div>
+    </div>
 
     <a
       class="cta"
       id="start-btn"
       href="https://linkthem.net/?offer_id=4248&aff_id=3083"
       rel="noopener noreferrer nofollow sponsored"
-    >START NOW</a>
+    >Unlock $500 Now →</a>
 
-    <section class="faq">
-      <h2 class="faq-title">FREQUENTLY ASKED QUESTIONS</h2>
-
-      <div class="faq-item">
-        <h3>What are Deals?</h3>
-        <p>Deals are simple partner tasks you complete to qualify for rewards. This can include downloading an app, completing a survey, or signing up for a trial subscription using the links provided. Each deal has specific steps—once you complete the task, it registers automatically.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>Why do I need to complete the deals?</h3>
-        <p>Sponsor deals fund the reward program. Completing the initial survey, registration flow, and required partner deals is necessary to qualify for the $500 reward toward BJ's Wholesale Club.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>Who is eligible?</h3>
-        <p>This promotion is open to U.S. residents participating with valid information. Rewards are not guaranteed and require completing all program requirements.</p>
-      </div>
-    </section>
+    <div class="scarcity">⚡ Only 7 reward spots left for your area today</div>
 
     <footer>
-      <p>Independent third-party promotional page; not affiliated with or endorsed by BJ's Wholesale Club. Hosted via UpLevel Rewards subject to full Purchase &amp; Program Requirements; some partner offers may involve paid trials or subscriptions.</p>
-      <div>© 2026 All rights reserved.</div>
+      Independent third-party rewards promotion; not affiliated with or endorsed by BJ's Wholesale Club. Hosted via UpLevel Rewards. Completing the initial registration and required partner deals (some may involve paid trials or subscriptions) is mandatory to qualify. U.S. residents 18+ only. © 2026
     </footer>
 
   </main>
 
   <script>
     (function () {
+      // Forward URL params
       const btn = document.getElementById('start-btn');
       if (btn && window.location.search) {
         const base = btn.getAttribute('href');
         btn.setAttribute('href', base + (base.includes('?') ? '&' : '?') + window.location.search.slice(1));
       }
+
+      // 5-minute countdown timer
+      let sec = 299;
+      const tEl = document.getElementById('timer');
+      setInterval(() => {
+        if (sec <= 0) return;
+        sec--;
+        const m = String(Math.floor(sec / 60)).padStart(2, '0');
+        const s = String(sec % 60).padStart(2, '0');
+        if (tEl) tEl.textContent = m + ':' + s;
+      }, 1000);
     })();
   </script>
 </body>
